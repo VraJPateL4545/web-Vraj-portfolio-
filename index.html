@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vraj Patel | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      position: sticky;
+      top: 0;
+      background: #020617;
+      z-index: 1000;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px;
+      min-height: 90vh;
+      background: linear-gradient(135deg, #020617, #0f172a);
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+    }
+
+    .hero-text span {
+      color: #facc15;
+    }
+
+    .hero-text h2 {
+      margin: 15px 0;
+      font-weight: 400;
+      color: #cbd5f5;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background: #38bdf8;
+      color: #020617;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .socials a {
+      margin-right: 15px;
+      font-size: 22px;
+      color: #e5e7eb;
+    }
+
+    .socials a:hover {
+      color: #38bdf8;
+    }
+
+    .avatar {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #facc15, #eab308);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    section {
+      padding: 80px;
+    }
+
+    h2.section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      padding: 25px;
+      border-radius: 16px;
+      background: #020617;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #020617;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Vraj</h2>
+  <nav>
+    <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#about"><i class="fa-solid fa-user"></i> About</a>
+    <a href="#skills"><i class="fa-solid fa-code"></i> Skills</a>
+    <a href="#education"><i class="fa-solid fa-graduation-cap"></i> Education</a>
+    <a href="#projects"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Hi There,<br>I'm <span>Vraj Patel</span></h1>
+    <h2>Backend & Web Developer</h2>
+    <a href="#about" class="btn">About Me</a>
+
+    <div class="socials" style="margin-top:20px">
+      <a href="https://www.linkedin.com/in/vraj-patel-87193520a/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+      <a href="mailto:vrajypatel2003@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </div>
+
+  <div class="avatar">
+    <img src="profile.png" alt="Vraj Patel">
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <p style="max-width:800px;margin:auto;text-align:center">
+    Motivated IT graduate with strong backend and full-stack development skills.
+    Experienced with Java, Spring Boot, Node.js, Python and modern web technologies.
+    Passionate about clean code and real-world problem solving.
+  </p>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="grid">
+    <div class="card"><i class="fa-brands fa-java"></i> Java, Spring Boot</div>
+    <div class="card"><i class="fa-brands fa-js"></i> JavaScript, React, Node.js</div>
+    <div class="card"><i class="fa-brands fa-python"></i> Python</div>
+    <div class="card"><i class="fa-solid fa-database"></i> MongoDB, MySQL</div>
+    <div class="card"><i class="fa-brands fa-git-alt"></i> Git & GitHub</div>
+  </div>
+</section>
+
+<section id="education">
+  <h2 class="section-title">Education</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-graduation-cap"></i> Bachelor of Engineering in IT</h3>
+      <p>Silver Oak College of Engineering and Technology</p>
+      <p><strong>2022 – 2025</strong> | CGPA: 8.37</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-school"></i> Diploma in IT</h3>
+      <p>Aditya Silver Oak Institute of Technology</p>
+      <p><strong>2019 – 2022</strong> | CGPA: 7.91</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="grid">
+    <div class="card"><h3>Job Portal System</h3><p>Full-stack job portal with role-based access.</p></div>
+    <div class="card"><h3>AI Voice Assistant</h3><p>Python desktop assistant with LLM integration.</p></div>
+    <div class="card"><h3>E-Commerce Website</h3><p>React-based shopping platform.</p></div>
+    <div class="card"><h3>Cab Booking System</h3><p>Java Spring Boot booking system.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <p style="text-align:center">📧 vrajypatel2003@gmail.com</p>
+</section>
+
+<footer>
+  <p>© 2025 Vraj Patel. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
