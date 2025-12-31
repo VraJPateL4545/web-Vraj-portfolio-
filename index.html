@@ -8,7 +8,7 @@
   <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome Icons -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
@@ -24,19 +24,28 @@
       color: #e5e7eb;
     }
 
+    /* ---------- HEADER ---------- */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 80px;
+      padding: 16px 60px;
+      background: #020617;
       position: sticky;
       top: 0;
-      background: #020617;
       z-index: 1000;
     }
 
+    header h2 {
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+    }
+
     nav a {
-      margin: 0 15px;
+      margin: 0 12px;
       text-decoration: none;
       color: #e5e7eb;
       font-weight: 500;
@@ -46,17 +55,25 @@
       color: #38bdf8;
     }
 
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ---------- HERO ---------- */
     .hero {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 80px;
+      padding: 80px 60px;
       min-height: 90vh;
       background: linear-gradient(135deg, #020617, #0f172a);
     }
 
     .hero-text h1 {
       font-size: 48px;
+      line-height: 1.2;
     }
 
     .hero-text span {
@@ -96,9 +113,6 @@
       border-radius: 50%;
       background: radial-gradient(circle, #facc15, #eab308);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .avatar img {
@@ -107,11 +121,12 @@
       object-fit: cover;
     }
 
+    /* ---------- SECTIONS ---------- */
     section {
-      padding: 80px;
+      padding: 80px 60px;
     }
 
-    h2.section-title {
+    .section-title {
       text-align: center;
       margin-bottom: 40px;
       font-size: 32px;
@@ -127,9 +142,10 @@
       padding: 25px;
       border-radius: 16px;
       background: #020617;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
+    /* ---------- FOOTER ---------- */
     footer {
       text-align: center;
       padding: 30px;
@@ -137,18 +153,75 @@
       color: #94a3b8;
     }
 
-    @media (max-width: 900px) {
+    /* ---------- TABLET ---------- */
+    @media (max-width: 1024px) {
       .hero {
         flex-direction: column;
         text-align: center;
+        gap: 40px;
+      }
+
+      .hero-text h1 {
+        font-size: 40px;
+      }
+
+      section {
+        padding: 60px 30px;
       }
 
       header {
-        flex-direction: column;
+        padding: 16px 30px;
+      }
+    }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
       }
 
       nav {
-        margin-top: 10px;
+        display: none;
+        flex-direction: column;
+        background: #020617;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        text-align: center;
+      }
+
+      nav a {
+        padding: 14px;
+        border-top: 1px solid #1e293b;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      .avatar {
+        width: 200px;
+        height: 200px;
+      }
+
+      section {
+        padding: 50px 20px;
+      }
+    }
+
+    /* ---------- SMALL PHONES ---------- */
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 26px;
       }
     }
   </style>
@@ -158,13 +231,18 @@
 
 <header>
   <h2>Vraj</h2>
-  <nav>
-    <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
-    <a href="#about"><i class="fa-solid fa-user"></i> About</a>
-    <a href="#skills"><i class="fa-solid fa-code"></i> Skills</a>
-    <a href="#education"><i class="fa-solid fa-graduation-cap"></i> Education</a>
-    <a href="#projects"><i class="fa-solid fa-diagram-project"></i> Projects</a>
-    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <nav id="nav-menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -172,10 +250,11 @@
   <div class="hero-text">
     <h1>Hi There,<br>I'm <span>Vraj Patel</span></h1>
     <h2>Backend & Web Developer</h2>
+
     <a href="#about" class="btn">About Me</a>
 
     <div class="socials" style="margin-top:20px">
-      <a href="https://www.linkedin.com/in/vraj-patel-87193520a/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://www.linkedin.com" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
       <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
       <a href="mailto:vrajypatel2003@gmail.com"><i class="fa-solid fa-envelope"></i></a>
     </div>
@@ -191,18 +270,17 @@
   <p style="max-width:800px;margin:auto;text-align:center">
     Motivated IT graduate with strong backend and full-stack development skills.
     Experienced with Java, Spring Boot, Node.js, Python and modern web technologies.
-    Passionate about clean code and real-world problem solving.
   </p>
 </section>
 
 <section id="skills">
   <h2 class="section-title">Skills</h2>
   <div class="grid">
-    <div class="card"><i class="fa-brands fa-java"></i> Java, Spring Boot</div>
-    <div class="card"><i class="fa-brands fa-js"></i> JavaScript, React, Node.js</div>
-    <div class="card"><i class="fa-brands fa-python"></i> Python</div>
-    <div class="card"><i class="fa-solid fa-database"></i> MongoDB, MySQL</div>
-    <div class="card"><i class="fa-brands fa-git-alt"></i> Git & GitHub</div>
+    <div class="card">Java, Spring Boot</div>
+    <div class="card">JavaScript, React, Node.js</div>
+    <div class="card">Python</div>
+    <div class="card">MongoDB, MySQL</div>
+    <div class="card">Git & GitHub</div>
   </div>
 </section>
 
@@ -210,14 +288,14 @@
   <h2 class="section-title">Education</h2>
   <div class="grid">
     <div class="card">
-      <h3><i class="fa-solid fa-graduation-cap"></i> Bachelor of Engineering in IT</h3>
-      <p>Silver Oak College of Engineering and Technology</p>
-      <p><strong>2022 – 2025</strong> | CGPA: 8.37</p>
+      <h3>Bachelor of Engineering (IT)</h3>
+      <p>Silver Oak College of Engineering</p>
+      <p>2022 – 2025 | CGPA: 8.37</p>
     </div>
     <div class="card">
-      <h3><i class="fa-solid fa-school"></i> Diploma in IT</h3>
-      <p>Aditya Silver Oak Institute of Technology</p>
-      <p><strong>2019 – 2022</strong> | CGPA: 7.91</p>
+      <h3>Diploma in IT</h3>
+      <p>Aditya Silver Oak Institute</p>
+      <p>2019 – 2022 | CGPA: 7.91</p>
     </div>
   </div>
 </section>
@@ -225,10 +303,10 @@
 <section id="projects">
   <h2 class="section-title">Projects</h2>
   <div class="grid">
-    <div class="card"><h3>Job Portal System</h3><p>Full-stack job portal with role-based access.</p></div>
-    <div class="card"><h3>AI Voice Assistant</h3><p>Python desktop assistant with LLM integration.</p></div>
+    <div class="card"><h3>Job Portal System</h3><p>Full-stack job portal with admin panel.</p></div>
+    <div class="card"><h3>AI Voice Assistant</h3><p>Python assistant with LLM integration.</p></div>
     <div class="card"><h3>E-Commerce Website</h3><p>React-based shopping platform.</p></div>
-    <div class="card"><h3>Cab Booking System</h3><p>Java Spring Boot booking system.</p></div>
+    <div class="card"><h3>Cab Booking System</h3><p>Spring Boot booking system.</p></div>
   </div>
 </section>
 
@@ -238,8 +316,14 @@
 </section>
 
 <footer>
-  <p>© 2025 Vraj Patel. All rights reserved.</p>
+  © 2025 Vraj Patel. All rights reserved.
 </footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("nav-menu").classList.toggle("active");
+  }
+</script>
 
 </body>
 </html>
