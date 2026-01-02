@@ -36,10 +36,6 @@
       z-index: 1000;
     }
 
-    header h2 {
-      font-weight: 700;
-    }
-
     nav {
       display: flex;
     }
@@ -73,7 +69,6 @@
 
     .hero-text h1 {
       font-size: 48px;
-      line-height: 1.2;
     }
 
     .hero-text span {
@@ -86,15 +81,34 @@
       color: #cbd5f5;
     }
 
-    .btn {
-      display: inline-block;
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
       margin-top: 20px;
+    }
+
+    .btn {
       padding: 12px 28px;
       background: #38bdf8;
       color: #020617;
       border-radius: 30px;
       text-decoration: none;
       font-weight: 600;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #38bdf8;
+      border: 2px solid #38bdf8;
+    }
+
+    .btn-outline:hover {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .socials {
+      margin-top: 20px;
     }
 
     .socials a {
@@ -145,7 +159,6 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
-    /* ---------- FOOTER ---------- */
     footer {
       text-align: center;
       padding: 30px;
@@ -153,28 +166,7 @@
       color: #94a3b8;
     }
 
-    /* ---------- TABLET ---------- */
-    @media (max-width: 1024px) {
-      .hero {
-        flex-direction: column;
-        text-align: center;
-        gap: 40px;
-      }
-
-      .hero-text h1 {
-        font-size: 40px;
-      }
-
-      section {
-        padding: 60px 30px;
-      }
-
-      header {
-        padding: 16px 30px;
-      }
-    }
-
-    /* ---------- MOBILE ---------- */
+    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 768px) {
       .menu-toggle {
         display: block;
@@ -188,40 +180,27 @@
         position: absolute;
         top: 60px;
         left: 0;
-        text-align: center;
-      }
-
-      nav a {
-        padding: 14px;
-        border-top: 1px solid #1e293b;
       }
 
       nav.active {
         display: flex;
       }
 
-      .hero-text h1 {
-        font-size: 32px;
+      nav a {
+        padding: 14px;
+        border-top: 1px solid #1e293b;
+        text-align: center;
       }
 
-      .avatar {
-        width: 200px;
-        height: 200px;
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
       }
 
-      section {
-        padding: 50px 20px;
-      }
-    }
-
-    /* ---------- SMALL PHONES ---------- */
-    @media (max-width: 480px) {
-      .hero-text h1 {
-        font-size: 28px;
-      }
-
-      .section-title {
-        font-size: 26px;
+      .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
       }
     }
   </style>
@@ -231,7 +210,6 @@
 
 <header>
   <h2>Vraj</h2>
-
   <div class="menu-toggle" onclick="toggleMenu()">
     <i class="fa-solid fa-bars"></i>
   </div>
@@ -251,11 +229,16 @@
     <h1>Hi There,<br>I'm <span>Vraj Patel</span></h1>
     <h2>Backend & Web Developer</h2>
 
-    <a href="#about" class="btn">About Me</a>
+    <div class="hero-buttons">
+      <a href="#about" class="btn">About Me</a>
+      <a href="RESUME.pdf" class="btn btn-outline" target="_blank">
+        <i class="fa-solid fa-file-lines"></i> Resume
+      </a>
+    </div>
 
-    <div class="socials" style="margin-top:20px">
-      <a href="https://www.linkedin.com" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/vraj-patel-87193520a/"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/VraJPateL4545"><i class="fa-brands fa-github"></i></a>
       <a href="mailto:vrajypatel2003@gmail.com"><i class="fa-solid fa-envelope"></i></a>
     </div>
   </div>
@@ -269,7 +252,7 @@
   <h2 class="section-title">About Me</h2>
   <p style="max-width:800px;margin:auto;text-align:center">
     Motivated IT graduate with strong backend and full-stack development skills.
-    Experienced with Java, Spring Boot, Node.js, Python and modern web technologies.
+    Experienced in Java, Spring Boot, Node.js, Python and modern web technologies.
   </p>
 </section>
 
@@ -288,7 +271,7 @@
   <h2 class="section-title">Education</h2>
   <div class="grid">
     <div class="card">
-      <h3>Bachelor of Engineering (IT)</h3>
+      <h3>B.E. Information Technology</h3>
       <p>Silver Oak College of Engineering</p>
       <p>2022 – 2025 | CGPA: 8.37</p>
     </div>
@@ -303,10 +286,10 @@
 <section id="projects">
   <h2 class="section-title">Projects</h2>
   <div class="grid">
-    <div class="card"><h3>Job Portal System</h3><p>Full-stack job portal with admin panel.</p></div>
-    <div class="card"><h3>AI Voice Assistant</h3><p>Python assistant with LLM integration.</p></div>
-    <div class="card"><h3>E-Commerce Website</h3><p>React-based shopping platform.</p></div>
-    <div class="card"><h3>Cab Booking System</h3><p>Spring Boot booking system.</p></div>
+    <div class="card">Job Portal System</div>
+    <div class="card">AI Voice Assistant</div>
+    <div class="card">E-Commerce Website</div>
+    <div class="card">Cab Booking System</div>
   </div>
 </section>
 
